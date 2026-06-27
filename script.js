@@ -928,8 +928,14 @@ function swapExercise(exerciseIdToSwap) {
 
   if (!oldExercise || oldExercise.completed) return;
 
+  const counterpart = oldExercise.name.includes('(L)')
+    ? oldExercise.name.replace('(L)', '(R)')
+    : oldExercise.name.includes('(R)')
+    ? oldExercise.name.replace('(R)', '(L)')
+    : null;
+
   const potentialReplacements = (exerciseDB[muscleGroup] || []).filter(
-    (ex) => ex.name !== oldExercise.name && ex.equipment.some((e) => userState.equipment.includes(e))
+    (ex) => ex.name !== oldExercise.name && ex.name !== counterpart && ex.equipment.some((e) => userState.equipment.includes(e))
   );
   const currentNames = userState.currentWorkout.exercises[muscleGroup].map((ex) => ex.name);
   let availableReplacements = potentialReplacements.filter((ex) => !currentNames.includes(ex.name));
