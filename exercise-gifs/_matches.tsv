@@ -1,0 +1,54 @@
+file	site exercise	dataset exercise	confidence (H=confident, M=approximate)
+bicep-curls.gif	Bicep Curls	dumbbell biceps curl	H
+dumbbell-press-close-grip.gif	Dumbbell Press (Close Grip)	dumbbell close grip press	H
+dumbbell-rotational-bench-press.gif	Dumbbell Rotational Bench Press	dumbbell twisting bench press	H
+dumbbell-tricep-extension.gif	Dumbbell Tricep Extension	dumbbell standing triceps extension	H
+hammer-curls.gif	Hammer Curls	dumbbell hammer curl	H
+kettlebell-sumo-high-pull.gif	Kettlebell Sumo High Pull	kettlebell sumo high pull	H
+overhead-press.gif	Overhead Press	dumbbell standing overhead press	H
+push-ups.gif	Push-ups	push-up	H
+tricep-dips.gif	Tricep Dips	triceps dip	H
+tricep-push-up.gif	Tricep Push-up	diamond push-up	M
+weight-plate-front-raise.gif	Weight Plate Front Raise	weighted front raise	H
+weight-plate-hand-squeeze.gif	Weight Plate Hand Squeeze	weighted standing hand squeeze	M
+weight-plate-reverse-curl.gif	Weight Plate Reverse Curl	dumbbell standing reverse curl	M
+close-push-ups.gif	Close Push-ups	close-grip push-up	H
+decline-push-ups.gif	Decline Push-ups	decline push-up	H
+dumbbell-bench-press.gif	Dumbbell Bench Press	dumbbell bench press	H
+dumbbell-bench-press-palms-in.gif	Dumbbell Bench Press (Palms in)	dumbbell neutral grip bench press	M
+dumbbell-fly.gif	Dumbbell Fly	dumbbell fly	H
+incline-push-ups.gif	Incline Push-ups	incline push-up	H
+kettlebell-lying-on-floor-chest-press.gif	Kettlebell Lying on Floor Chest Press	kettlebell one arm floor press	M
+spider-push-ups.gif	Spider Push-ups	spider crawl push up	M
+wide-push-ups.gif	Wide Push-ups	wide hand push up	H
+bent-over-rows.gif	Bent Over Rows	dumbbell bent over row	H
+dumbbell-bent-over-row-palms-in.gif	Dumbbell Bent-Over Row (Palms in)	dumbbell palm rotational bent over row	M
+dumbbell-deadlift.gif	Dumbbell Deadlift	dumbbell deadlift	H
+reverse-flyes.gif	Reverse Flyes	dumbbell reverse fly	H
+weighted-plate-shrug.gif	Weighted Plate Shrug	dumbbell shrug	M
+alternating-heel-touch.gif	Alternating Heel Touch	alternate heel touchers	H
+cross-body-crunch.gif	Cross Body Crunch	cross body crunch	H
+crunches.gif	Crunches	crunch floor	H
+flutter-kicks.gif	Flutter Kicks	flutter kicks	H
+frog-sit-up.gif	Frog Sit-Up	frog crunch	M
+laying-hip-raises.gif	Laying Hip Raises	lying leg-hip raise	M
+leg-flutters.gif	Leg Flutters	flutter kicks	H
+leg-raises.gif	Leg Raises	lying leg raise flat bench	M
+reverse-crunch.gif	Reverse Crunch	reverse crunch	H
+russian-twists.gif	Russian Twists	russian twist	H
+side-bend.gif	Side Bend	dumbbell side bend	M
+side-bridge.gif	Side Bridge	side bridge v. 2	H
+sit-up.gif	Sit-up	sit-up v. 2	M
+weighted-crunches.gif	Weighted Crunches	weighted crunch	H
+weighted-russian-twists.gif	Weighted Russian Twists	weighted russian twist	H
+calf-raises.gif	Calf Raises	bodyweight standing calf raise	H
+dumbbell-calf-raise.gif	Dumbbell Calf Raise	dumbbell standing calf raise	H
+dumbbell-lunge.gif	Dumbbell Lunge	dumbbell lunge	H
+dumbbell-reverse-lunge.gif	Dumbbell Reverse Lunge	dumbbell rear lunge	H
+dumbbell-squat.gif	Dumbbell Squat	dumbbell squat	H
+glute-bridge-march.gif	Glute Bridge March	glute bridge march	H
+glute-bridges.gif	Glute Bridges	low glute bridge on floor	M
+kettlebell-goblet-squat.gif	Kettlebell Goblet Squat	kettlebell goblet squat	H
+kettlebell-swings.gif	Kettlebell Swings	kettlebell swing	H
+lunges.gif	Lunges	forward lunge (male)	M
+single-leg-calf-raises.gif	Single-leg Calf Raises	one leg floor calf raise	M
