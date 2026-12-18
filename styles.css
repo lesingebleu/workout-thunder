@@ -1089,12 +1089,11 @@ button:not(:disabled):not(.completed):hover {
   display: none;
   position: fixed;
   z-index: 999;
-  background: rgba(10, 14, 16, 0.92);
-  border: 1px solid var(--box-border);
-  border-radius: 8px;
+  background: var(--box-bg);
+  border-radius: 10px;
   padding: 10px;
   pointer-events: auto;
-  backdrop-filter: blur(8px);
+  backdrop-filter: blur(5px);
 }
 
 .media-tooltip-slots {
