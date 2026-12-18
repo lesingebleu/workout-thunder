@@ -214,7 +214,8 @@ const exerciseDB = {
     name: "Superman",
     equipment: ["bodyweight"],
     difficulty: 1,
-    reps: 15
+    reps: 15,
+    media: [{ type: "image", url: "exercise-gifs/superman-1.jpg" }, { type: "image", url: "exercise-gifs/superman-2.jpg" }]
   }, {
     name: "Weighted Plate Shrug",
     equipment: ["plate"],
@@ -232,7 +233,8 @@ const exerciseDB = {
     name: "Bicycle Crunches",
     equipment: ["bodyweight"],
     difficulty: 2,
-    reps: 20
+    reps: 20,
+    media: [{ type: "image", url: "exercise-gifs/air-bike-1.jpg" }, { type: "image", url: "exercise-gifs/air-bike-2.jpg" }]
   }, {
     name: "Cross Body Crunch",
     equipment: ["bodyweight"],
@@ -300,7 +302,8 @@ const exerciseDB = {
     name: "Plank",
     equipment: ["bodyweight"],
     difficulty: 1,
-    reps: 60
+    reps: 60,
+    media: [{ type: "image", url: "exercise-gifs/plank-1.jpg" }, { type: "image", url: "exercise-gifs/plank-2.jpg" }]
   }, {
     name: "Reach Up",
     equipment: ["bodyweight"],
@@ -322,7 +325,8 @@ const exerciseDB = {
     name: "Seated In & Outs",
     equipment: ["bodyweight"],
     difficulty: 2,
-    reps: 20
+    reps: 20,
+    media: [{ type: "image", url: "exercise-gifs/seated-leg-tucks-1.jpg" }, { type: "image", url: "exercise-gifs/seated-leg-tucks-2.jpg" }]
   }, {
     name: "Side Bend",
     equipment: ["plate", "dumbbell", "kettlebell"],
@@ -345,12 +349,14 @@ const exerciseDB = {
     name: "Side Plank (L)",
     equipment: ["bodyweight"],
     difficulty: 2,
-    reps: 45
+    reps: 45,
+    media: [{ type: "image", url: "exercise-gifs/side-bridge-1.jpg" }, { type: "image", url: "exercise-gifs/side-bridge-2.jpg" }]
   }, {
     name: "Side Plank (R)",
     equipment: ["bodyweight"],
     difficulty: 2,
-    reps: 45
+    reps: 45,
+    media: [{ type: "image", url: "exercise-gifs/side-bridge-1.jpg" }, { type: "image", url: "exercise-gifs/side-bridge-2.jpg" }]
   }, {
     name: "Side Plank Reach Through (L)",
     equipment: ["bodyweight"],
@@ -414,7 +420,8 @@ const exerciseDB = {
     name: "Dumbbell Plie Squat",
     equipment: ["dumbbells"],
     difficulty: 2,
-    reps: 15
+    reps: 15,
+    media: [{ type: "image", url: "exercise-gifs/plie-dumbbell-squat-1.jpg" }, { type: "image", url: "exercise-gifs/plie-dumbbell-squat-2.jpg" }]
   }, {
     name: "Dumbbell Reverse Lunge (L)",
     equipment: ["dumbbells"],
@@ -437,7 +444,8 @@ const exerciseDB = {
     name: "Dumbbell Squat to Shoulder Press",
     equipment: ["dumbbells"],
     difficulty: 3,
-    reps: 12
+    reps: 12,
+    media: [{ type: "image", url: "exercise-gifs/kettlebell-thruster-1.jpg" }, { type: "image", url: "exercise-gifs/kettlebell-thruster-2.jpg" }]
   }, {
     name: "Glute Bridge March",
     equipment: ["bodyweight"],
@@ -490,7 +498,8 @@ const exerciseDB = {
     name: "Squats",
     equipment: ["bodyweight", "kettlebells", "dumbbells"],
     difficulty: 2,
-    reps: 20
+    reps: 20,
+    media: [{ type: "image", url: "exercise-gifs/bodyweight-squat-1.jpg" }, { type: "image", url: "exercise-gifs/bodyweight-squat-2.jpg" }]
   }, ],
 };
 
