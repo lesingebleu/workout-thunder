@@ -1089,7 +1089,7 @@ button:not(:disabled):not(.completed):hover {
   display: none;
   position: fixed;
   z-index: 999;
-  background: var(--box-bg);
+  background: rgba(0, 0, 0, 0.5);
   border-radius: 10px;
   padding: 10px;
   pointer-events: auto;
