@@ -22,7 +22,7 @@ const exerciseDB = {
     equipment: ["dumbbells", "mat"],
     difficulty: 3,
     reps: 10,
-    media: [{ type: "gif", url: "https://liftmanual.com/wp-content/uploads/2023/04/dumbbell-twisting-bench-press.gif" }]
+    media: [{ type: "gif", url: "exercise-gifs/dumbbell-rotational-bench-press.gif" }]
   }, {
     name: "Dumbbell Tricep Extension",
     equipment: ["dumbbells", "plate"],
@@ -33,7 +33,8 @@ const exerciseDB = {
     name: "Hammer Curls",
     equipment: ["dumbbells"],
     difficulty: 1,
-    reps: 12
+    reps: 12,
+    media: [{ type: "gif", url: "exercise-gifs/hammer-curls.gif" }]
   }, {
     name: "Kettlebell Sumo High Pull",
     equipment: ["kettlebells"],
@@ -50,17 +51,20 @@ const exerciseDB = {
     name: "Push-ups",
     equipment: ["bodyweight"],
     difficulty: 2,
-    reps: 15
+    reps: 15,
+    media: [{ type: "gif", url: "exercise-gifs/push-ups.gif" }]
   }, {
     name: "Tricep Dips",
     equipment: ["bodyweight"],
     difficulty: 2,
-    reps: 12
+    reps: 12,
+    media: [{ type: "gif", url: "exercise-gifs/tricep-dips.gif" }]
   }, {
     name: "Tricep Push-up",
     equipment: ["bodyweight"],
     difficulty: 2,
-    reps: 12
+    reps: 12,
+    media: [{ type: "gif", url: "exercise-gifs/tricep-push-up.gif" }]
   }, {
     name: "Weight Plate Front Raise",
     equipment: ["plate"],
@@ -71,7 +75,8 @@ const exerciseDB = {
     name: "Weight Plate Hand Squeeze",
     equipment: ["plate"],
     difficulty: 1,
-    reps: 15
+    reps: 15,
+    media: [{ type: "gif", url: "exercise-gifs/weight-plate-hand-squeeze.gif" }]
   }, {
     name: "Weight Plate Reverse Curl",
     equipment: ["plate"],
@@ -83,12 +88,14 @@ const exerciseDB = {
     name: "Close Push-ups",
     equipment: ["bodyweight"],
     difficulty: 3,
-    reps: 12
+    reps: 12,
+    media: [{ type: "gif", url: "exercise-gifs/close-push-ups.gif" }]
   }, {
     name: "Decline Push-ups",
     equipment: ["bodyweight"],
     difficulty: 3,
-    reps: 15
+    reps: 15,
+    media: [{ type: "gif", url: "exercise-gifs/decline-push-ups.gif" }]
   }, {
     name: "Deficit Push-ups",
     equipment: ["plate"],
@@ -128,12 +135,14 @@ const exerciseDB = {
     name: "Incline Push-ups",
     equipment: ["bodyweight"],
     difficulty: 2,
-    reps: 15
+    reps: 15,
+    media: [{ type: "gif", url: "exercise-gifs/incline-push-ups.gif" }]
   }, {
     name: "Kettlebell Lying on Floor Chest Press",
     equipment: ["kettlebells", "mat"],
     difficulty: 2,
-    reps: 12
+    reps: 12,
+    media: [{ type: "gif", url: "exercise-gifs/kettlebell-lying-on-floor-chest-press.gif" }]
   }, {
     name: "Lying Hammer Press",
     equipment: ["dumbbells", "mat"],
@@ -154,7 +163,8 @@ const exerciseDB = {
     name: "Push-ups",
     equipment: ["bodyweight"],
     difficulty: 2,
-    reps: 15
+    reps: 15,
+    media: [{ type: "gif", url: "exercise-gifs/push-ups.gif" }]
   }, {
     name: "Single-leg Push-ups",
     equipment: ["bodyweight"],
@@ -164,12 +174,14 @@ const exerciseDB = {
     name: "Spider Push-ups",
     equipment: ["bodyweight"],
     difficulty: 2,
-    reps: 12
+    reps: 12,
+    media: [{ type: "gif", url: "exercise-gifs/spider-push-ups.gif" }]
   }, {
     name: "Wide Push-ups",
     equipment: ["bodyweight"],
     difficulty: 1,
-    reps: 20
+    reps: 20,
+    media: [{ type: "gif", url: "exercise-gifs/wide-push-ups.gif" }]
   }, ],
   back: [{
     name: "Bent Over Rows",
@@ -184,7 +196,8 @@ const exerciseDB = {
     name: "Dumbbell Bent-Over Row (Palms in)",
     equipment: ["dumbbells"],
     difficulty: 2,
-    reps: 12
+    reps: 12,
+    media: [{ type: "gif", url: "exercise-gifs/dumbbell-bent-over-row-palms-in.gif" }]
   }, {
     name: "Dumbbell Deadlift",
     equipment: ["dumbbells"],
@@ -196,7 +209,7 @@ const exerciseDB = {
     equipment: ["dumbbells"],
     difficulty: 2,
     reps: 15,
-    media: [{ type: "gif", url: "https://fitliferegime.com/wp-content/uploads/2023/04/Bent-Over-Reverse-Dumbbell-Fly.gif" }]
+    media: [{ type: "gif", url: "exercise-gifs/reverse-flyes.gif" }]
   }, {
     name: "Superman",
     equipment: ["bodyweight"],
@@ -206,13 +219,15 @@ const exerciseDB = {
     name: "Weighted Plate Shrug",
     equipment: ["plate"],
     difficulty: 1,
-    reps: 15
+    reps: 15,
+    media: [{ type: "gif", url: "exercise-gifs/weighted-plate-shrug.gif" }]
   }, ],
   abs: [{
     name: "Alternating Heel Touch",
     equipment: ["bodyweight"],
     difficulty: 1,
-    reps: 20
+    reps: 20,
+    media: [{ type: "gif", url: "exercise-gifs/alternating-heel-touch.gif" }]
   }, {
     name: "Bicycle Crunches",
     equipment: ["bodyweight"],
@@ -223,7 +238,7 @@ const exerciseDB = {
     equipment: ["bodyweight"],
     difficulty: 2,
     reps: 20,
-    media: [{ type: "gif", url: "https://cdn.jefit.com/assets/img/exercises/gifs/70.gif" }]
+    media: [{ type: "gif", url: "exercise-gifs/cross-body-crunch.gif" }]
   }, {
     name: "Crunch Reach Through the Leg",
     equipment: ["bodyweight"],
@@ -233,7 +248,8 @@ const exerciseDB = {
     name: "Crunches",
     equipment: ["bodyweight", "plate"],
     difficulty: 1,
-    reps: 25
+    reps: 25,
+    media: [{ type: "gif", url: "exercise-gifs/crunches.gif" }]
   }, {
     name: "Crucifix",
     equipment: ["bodyweight"],
@@ -243,12 +259,14 @@ const exerciseDB = {
     name: "Flutter Kicks",
     equipment: ["bodyweight"],
     difficulty: 2,
-    reps: 30
+    reps: 30,
+    media: [{ type: "gif", url: "exercise-gifs/flutter-kicks.gif" }]
   }, {
     name: "Frog Sit-Up",
     equipment: ["bodyweight"],
     difficulty: 2,
-    reps: 15
+    reps: 15,
+    media: [{ type: "gif", url: "exercise-gifs/frog-sit-up.gif" }]
   }, {
     name: "High to Low Plank",
     equipment: ["bodyweight"],
@@ -264,7 +282,8 @@ const exerciseDB = {
     name: "Laying Hip Raises",
     equipment: ["bodyweight"],
     difficulty: 2,
-    reps: 15
+    reps: 15,
+    media: [{ type: "gif", url: "exercise-gifs/laying-hip-raises.gif" }]
   }, {
     name: "Leg Flutters",
     equipment: ["bodyweight"],
@@ -275,7 +294,8 @@ const exerciseDB = {
     name: "Leg Raises",
     equipment: ["bodyweight"],
     difficulty: 2,
-    reps: 15
+    reps: 15,
+    media: [{ type: "gif", url: "exercise-gifs/leg-raises.gif" }]
   }, {
     name: "Plank",
     equipment: ["bodyweight"],
@@ -290,12 +310,14 @@ const exerciseDB = {
     name: "Reverse Crunch",
     equipment: ["bodyweight"],
     difficulty: 2,
-    reps: 15
+    reps: 15,
+    media: [{ type: "gif", url: "exercise-gifs/reverse-crunch.gif" }]
   }, {
     name: "Russian Twists",
     equipment: ["bodyweight", "plate", "kettlebell", "dumbbell"],
     difficulty: 2,
-    reps: 20
+    reps: 20,
+    media: [{ type: "gif", url: "exercise-gifs/russian-twists.gif" }]
   }, {
     name: "Seated In & Outs",
     equipment: ["bodyweight"],
@@ -305,17 +327,20 @@ const exerciseDB = {
     name: "Side Bend",
     equipment: ["plate", "dumbbell", "kettlebell"],
     difficulty: 1,
-    reps: 15
+    reps: 15,
+    media: [{ type: "gif", url: "exercise-gifs/side-bend.gif" }]
   }, {
     name: "Side Bridge (L)",
     equipment: ["bodyweight"],
     difficulty: 2,
-    reps: 15
+    reps: 15,
+    media: [{ type: "gif", url: "exercise-gifs/side-bridge.gif" }]
   }, {
     name: "Side Bridge (R)",
     equipment: ["bodyweight"],
     difficulty: 2,
-    reps: 15
+    reps: 15,
+    media: [{ type: "gif", url: "exercise-gifs/side-bridge.gif" }]
   }, {
     name: "Side Plank (L)",
     equipment: ["bodyweight"],
@@ -340,43 +365,51 @@ const exerciseDB = {
     name: "Sit-up",
     equipment: ["bodyweight"],
     difficulty: 1,
-    reps: 20
+    reps: 20,
+    media: [{ type: "gif", url: "exercise-gifs/sit-up.gif" }]
   }, {
     name: "Weighted Crunches",
     equipment: ["kettlebells", "plate", "dumbbell"],
     difficulty: 2,
-    reps: 15
+    reps: 15,
+    media: [{ type: "gif", url: "exercise-gifs/weighted-crunches.gif" }]
   }, {
     name: "Weighted Russian Twists",
     equipment: ["plate", "kettlebell", "dumbbell"],
     difficulty: 3,
-    reps: 20
+    reps: 20,
+    media: [{ type: "gif", url: "exercise-gifs/weighted-russian-twists.gif" }]
   }, ],
   legs: [{
     name: "Calf Raises",
     equipment: ["bodyweight", "dumbbells", "plate"],
     difficulty: 1,
-    reps: 25
+    reps: 25,
+    media: [{ type: "gif", url: "exercise-gifs/calf-raises.gif" }]
   }, {
     name: "Dumbbell Calf Raise (L)",
     equipment: ["dumbbells"],
     difficulty: 1,
-    reps: 15
+    reps: 15,
+    media: [{ type: "gif", url: "exercise-gifs/dumbbell-calf-raise.gif" }]
   }, {
     name: "Dumbbell Calf Raise (R)",
     equipment: ["dumbbells"],
     difficulty: 1,
-    reps: 15
+    reps: 15,
+    media: [{ type: "gif", url: "exercise-gifs/dumbbell-calf-raise.gif" }]
   }, {
     name: "Dumbbell Lunge (L)",
     equipment: ["dumbbells"],
     difficulty: 2,
-    reps: 12
+    reps: 12,
+    media: [{ type: "gif", url: "exercise-gifs/dumbbell-lunge.gif" }]
   }, {
     name: "Dumbbell Lunge (R)",
     equipment: ["dumbbells"],
     difficulty: 2,
-    reps: 12
+    reps: 12,
+    media: [{ type: "gif", url: "exercise-gifs/dumbbell-lunge.gif" }]
   }, {
     name: "Dumbbell Plie Squat",
     equipment: ["dumbbells"],
@@ -386,17 +419,20 @@ const exerciseDB = {
     name: "Dumbbell Reverse Lunge (L)",
     equipment: ["dumbbells"],
     difficulty: 2,
-    reps: 12
+    reps: 12,
+    media: [{ type: "gif", url: "exercise-gifs/dumbbell-reverse-lunge.gif" }]
   }, {
     name: "Dumbbell Reverse Lunge (R)",
     equipment: ["dumbbells"],
     difficulty: 2,
-    reps: 12
+    reps: 12,
+    media: [{ type: "gif", url: "exercise-gifs/dumbbell-reverse-lunge.gif" }]
   }, {
     name: "Dumbbell Squat",
     equipment: ["dumbbells"],
     difficulty: 2,
-    reps: 15
+    reps: 15,
+    media: [{ type: "gif", url: "exercise-gifs/dumbbell-squat.gif" }]
   }, {
     name: "Dumbbell Squat to Shoulder Press",
     equipment: ["dumbbells"],
@@ -406,42 +442,50 @@ const exerciseDB = {
     name: "Glute Bridge March",
     equipment: ["bodyweight"],
     difficulty: 1,
-    reps: 20
+    reps: 20,
+    media: [{ type: "gif", url: "exercise-gifs/glute-bridge-march.gif" }]
   }, {
     name: "Glute Bridges",
     equipment: ["bodyweight", "plate"],
     difficulty: 1,
-    reps: 20
+    reps: 20,
+    media: [{ type: "gif", url: "exercise-gifs/glute-bridges.gif" }]
   }, {
     name: "Kettlebell Goblet Squat",
     equipment: ["kettlebells"],
     difficulty: 2,
-    reps: 15
+    reps: 15,
+    media: [{ type: "gif", url: "exercise-gifs/kettlebell-goblet-squat.gif" }]
   }, {
     name: "Kettlebell Swings",
     equipment: ["kettlebells"],
     difficulty: 3,
-    reps: 15
+    reps: 15,
+    media: [{ type: "gif", url: "exercise-gifs/kettlebell-swings.gif" }]
   }, {
     name: "Lunges (L)",
     equipment: ["bodyweight", "dumbbells", "kettlebells", "plate"],
     difficulty: 2,
-    reps: 12
+    reps: 12,
+    media: [{ type: "gif", url: "exercise-gifs/lunges.gif" }]
   }, {
     name: "Lunges (R)",
     equipment: ["bodyweight", "dumbbells", "kettlebells", "plate"],
     difficulty: 2,
-    reps: 12
+    reps: 12,
+    media: [{ type: "gif", url: "exercise-gifs/lunges.gif" }]
   }, {
     name: "Single-leg Calf Raises (L)",
     equipment: ["bodyweight"],
     difficulty: 2,
-    reps: 15
+    reps: 15,
+    media: [{ type: "gif", url: "exercise-gifs/single-leg-calf-raises.gif" }]
   }, {
     name: "Single-leg Calf Raises (R)",
     equipment: ["bodyweight"],
     difficulty: 2,
-    reps: 15
+    reps: 15,
+    media: [{ type: "gif", url: "exercise-gifs/single-leg-calf-raises.gif" }]
   }, {
     name: "Squats",
     equipment: ["bodyweight", "kettlebells", "dumbbells"],
@@ -1421,7 +1465,8 @@ function updateExerciseDisplay(exerciseId) {
 
   const repsElement = exerciseEl.querySelector(".exercise-reps");
   const exerciseNameElement = exerciseEl.querySelector(".exercise-name-text");
-  const exerciseText = exerciseNameElement ? exerciseNameElement.firstChild.textContent.trim().toLowerCase() : "";
+  const nameLabelEl = exerciseEl.querySelector(".exercise-name-label");
+  const exerciseText = (nameLabelEl ? nameLabelEl.textContent : (exerciseNameElement?.firstChild?.textContent || "")).trim().toLowerCase();
 
   if (repsElement) {
     const baseReps = parseInt(repsElement.dataset.baseReps);
@@ -1836,83 +1881,101 @@ backToTopBtn.addEventListener('click', () => {
 (function () {
   const tooltip = document.getElementById('mediaTooltip');
   const slots = document.getElementById('mediaTooltipSlots');
-  let hideTimer = null;
+  if (!tooltip || !slots) return;
+  // keep the tooltip directly under <body> so position: fixed always means the viewport
+  document.body.appendChild(tooltip);
 
-  function buildSlots(mediaArr) {
-    slots.innerHTML = '';
-    const count = mediaArr.length;
-    const slotW = count === 1 ? 220 : count === 2 ? 180 : 140;
-    mediaArr.forEach(item => {
-      const div = document.createElement('div');
-      div.className = 'media-slot';
-      div.style.width = slotW + 'px';
-      if (item.type === 'video') {
-        const v = document.createElement('video');
-        v.src = item.url;
-        v.autoplay = true;
-        v.loop = true;
-        v.muted = true;
-        v.playsInline = true;
-        div.appendChild(v);
-      } else {
-        const img = document.createElement('img');
-        img.src = item.url;
-        img.alt = '';
-        div.appendChild(img);
-      }
-      slots.appendChild(div);
-    });
-  }
+  let hideTimer = null;
+  let current = null;
 
   function pauseVideos() {
     slots.querySelectorAll('video').forEach(v => v.pause());
   }
 
-  function playVideos() {
-    slots.querySelectorAll('video').forEach(v => v.play().catch(() => {}));
+  function hide() {
+    clearTimeout(hideTimer);
+    tooltip.style.display = 'none';
+    pauseVideos();
+    current = null;
   }
 
+  function scheduleHide() {
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(hide, 150);
+  }
+
+  // viewport coordinates, because the tooltip is position: fixed
   function position(el) {
     const r = el.getBoundingClientRect();
     const tw = tooltip.offsetWidth;
     const th = tooltip.offsetHeight;
-    let left = r.left + window.scrollX;
-    let top = r.bottom + window.scrollY + 6;
-    if (left + tw > window.innerWidth - 10) left = window.innerWidth - tw - 10;
-    if (left < 10) left = 10;
-    if (top + th > window.scrollY + window.innerHeight - 10) {
-      top = r.top + window.scrollY - th - 6;
-    }
+    let left = Math.min(Math.max(8, r.left), window.innerWidth - tw - 8);
+    let top = r.bottom + 6;
+    if (top + th > window.innerHeight - 8) top = Math.max(8, r.top - th - 6);
     tooltip.style.left = left + 'px';
     tooltip.style.top = top + 'px';
   }
 
-  function show(el) {
-    clearTimeout(hideTimer);
-    const media = JSON.parse(el.dataset.media);
-    buildSlots(media);
-    tooltip.style.display = 'block';
-    position(el);
-    playVideos();
+  function buildSlots(el, mediaArr) {
+    slots.innerHTML = '';
+    const slotW = mediaArr.length === 1 ? 200 : mediaArr.length === 2 ? 180 : 150;
+    mediaArr.forEach(item => {
+      const div = document.createElement('div');
+      div.className = 'media-slot';
+      div.style.width = slotW + 'px';
+      // a file that fails to load is dropped; if none load, the name goes back to plain text
+      const fail = () => {
+        div.remove();
+        if (!slots.children.length) {
+          el.classList.remove('has-media');
+          hide();
+        } else if (current === el) {
+          position(el);
+        }
+      };
+      let node;
+      if (item.type === 'video') {
+        node = document.createElement('video');
+        node.autoplay = true;
+        node.loop = true;
+        node.muted = true;
+        node.playsInline = true;
+      } else {
+        node = document.createElement('img');
+        node.alt = '';
+      }
+      node.addEventListener('error', fail);
+      node.src = item.url;
+      div.appendChild(node);
+      slots.appendChild(div);
+    });
   }
 
-  function scheduleHide() {
-    hideTimer = setTimeout(() => {
-      tooltip.style.display = 'none';
-      pauseVideos();
-    }, 150);
+  function show(el) {
+    clearTimeout(hideTimer);
+    let media;
+    try { media = JSON.parse(el.dataset.media); } catch (e) { return; }
+    if (!Array.isArray(media) || !media.length) return;
+    current = el;
+    buildSlots(el, media);
+    tooltip.style.display = 'block';
+    position(el);
+    slots.querySelectorAll('video').forEach(v => v.play().catch(() => {}));
   }
 
   document.addEventListener('mouseover', e => {
     const el = e.target.closest('.exercise-name-label.has-media');
-    if (el) show(el);
+    if (!el) return;
+    if (el === current) clearTimeout(hideTimer);
+    else show(el);
   });
 
   document.addEventListener('mouseout', e => {
-    const el = e.target.closest('.exercise-name-label.has-media');
-    if (el) scheduleHide();
+    if (e.target.closest('.exercise-name-label.has-media')) scheduleHide();
   });
 
   tooltip.addEventListener('mouseenter', () => clearTimeout(hideTimer));
   tooltip.addEventListener('mouseleave', scheduleHide);
+  window.addEventListener('scroll', hide, { passive: true });
+  document.addEventListener('click', hide);
 })();
