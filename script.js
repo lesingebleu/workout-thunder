@@ -665,13 +665,13 @@ function initBackgrounds() {
   if (!grid) return;
   const countries = new Set();
   Object.values(bgManifest).forEach((byCountry) => Object.keys(byCountry).forEach((c) => countries.add(c)));
-  const items = [{ id: "all", label: "No country", icon: bgIconRandom, title: "No country (random)" }];
+  const items = [{ id: "all", label: "No country (random)", icon: bgIconRandom }];
+  if (countries.has("general")) items.push({ id: "general", label: "General", icon: bgIconGeneral });
   [...countries].filter((c) => c !== "general").sort((x, y) => (bgCountryNames[x] || x).localeCompare(bgCountryNames[y] || y)).forEach((c) => {
-    items.push({ id: c, label: bgCountryNames[c] || c, icon: `<img src="./images/others/flags/${bgCountryFlags[c] || "un"}.svg" alt="">`, title: bgCountryNames[c] || c });
+    items.push({ id: c, label: bgCountryNames[c] || c, icon: `<img src="./images/others/flags/${bgCountryFlags[c] || "un"}.svg" alt="">` });
   });
-  if (countries.has("general")) items.push({ id: "general", label: "General", icon: bgIconGeneral, title: "General" });
   grid.innerHTML = items.map((it) =>
-    `<button type="button" class="country-btn" data-country="${it.id}" title="${it.title}"><span class="country-icon">${it.icon}</span><span class="country-label">${it.label}</span></button>`
+    `<button type="button" class="country-btn" data-country="${it.id}"><span class="country-icon">${it.icon}</span><span class="country-label">${it.label}</span></button>`
   ).join("");
   const saved = localStorage.getItem("bgCountry") || "all";
   setBgCountry(items.some((it) => it.id === saved) ? saved : "all");
