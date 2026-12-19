@@ -602,65 +602,120 @@ let lastGenerateClick = 0;
 
 // --- Background Image Functions ---
 
+// Background images by type and country. Files live in ./images/<type>/<country>/
+// To add an image: upload it to the right folder and add its filename here.
+const bgManifest = {
+  air: {
+    britain: ["a1.png", "a11.png", "a17.png"],
+    china: ["a13.png"],
+    france: ["a7.png", "a12.png"],
+    general: ["ag1.png", "ag3.png", "ag5.png", "ag6.png"],
+    germany: ["a9.png"],
+    italy: ["a15.png"],
+    japan: ["a5.png", "a10.png"],
+    sweden: ["a6.png"],
+    usa: ["a2.png", "a4.png", "a8.png", "a14.png", "a19.png"],
+    "ussr-russia": ["a3.png", "a16.png", "a18.png", "a20.png", "ag2.png", "ag4.png"],
+  },
+  ground: {
+    britain: ["g4.jpg", "g16.png"],
+    china: ["g11.png"],
+    france: ["g8.png", "g13.png"],
+    general: ["gg2.png"],
+    germany: ["g3.png", "g7.png", "g19.png"],
+    italy: ["g17.png"],
+    japan: ["g2.png", "g14.png"],
+    sweden: ["g5.png"],
+    usa: ["g6.png", "g10.png"],
+    "ussr-russia": ["g1.png", "g9.png", "g12.png", "g15.png", "gg1.png"],
+  },
+};
+
+const bgCountryNames = {
+  "britain": "Britain",
+  "china": "China",
+  "france": "France",
+  "general": "General",
+  "germany": "Germany",
+  "italy": "Italy",
+  "japan": "Japan",
+  "sweden": "Sweden",
+  "usa": "USA",
+  "ussr-russia": "USSR / Russia"
+};
+
+const bgCountryFlags = {
+  britain: "gb", china: "cn", france: "fr", germany: "de", italy: "it",
+  japan: "jp", sweden: "se", usa: "us", "ussr-russia": "su",
+};
+
+const bgIconRandom = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>';
+const bgIconGeneral = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>';
+
+function setBgCountry(country) {
+  userState.bgCountry = country;
+  localStorage.setItem("bgCountry", country);
+  document.querySelectorAll("#countryGrid .country-btn").forEach((btn) => {
+    btn.classList.toggle("selected", btn.dataset.country === country);
+  });
+}
+
 function initBackgrounds() {
-  try {
-    for (let i = 1; i <= 17; i++) bgImages.air.a.push(`./images/air/a${i}.png`);
-    for (let i = 1; i <= 4; i++) bgImages.air.ag.push(`./images/air/ag${i}.png`);
-    for (let i = 1; i <= 19; i++) bgImages.ground.g.push(`./images/ground/g${i}.png`);
-    for (let i = 1; i <= 2; i++) bgImages.ground.gg.push(`./images/ground/gg${i}.png`);
-  } catch (error) {
-    console.error("Error initializing backgrounds:", error);
-  }
+  const grid = document.getElementById("countryGrid");
+  if (!grid) return;
+  const countries = new Set();
+  Object.values(bgManifest).forEach((byCountry) => Object.keys(byCountry).forEach((c) => countries.add(c)));
+  const items = [{ id: "all", label: "No country", icon: bgIconRandom, title: "No country (random)" }];
+  [...countries].filter((c) => c !== "general").sort((x, y) => (bgCountryNames[x] || x).localeCompare(bgCountryNames[y] || y)).forEach((c) => {
+    items.push({ id: c, label: bgCountryNames[c] || c, icon: `<img src="./images/flags/${bgCountryFlags[c] || "un"}.svg" alt="">`, title: bgCountryNames[c] || c });
+  });
+  if (countries.has("general")) items.push({ id: "general", label: "General", icon: bgIconGeneral, title: "General" });
+  grid.innerHTML = items.map((it) =>
+    `<button type="button" class="country-btn" data-country="${it.id}" title="${it.title}"><span class="country-icon">${it.icon}</span><span class="country-label">${it.label}</span></button>`
+  ).join("");
+  const saved = localStorage.getItem("bgCountry") || "all";
+  setBgCountry(items.some((it) => it.id === saved) ? saved : "all");
+  grid.addEventListener("click", (e) => {
+    const btn = e.target.closest(".country-btn");
+    if (!btn) return;
+    setBgCountry(btn.dataset.country);
+    selectedImages.airImage = null;
+    selectedImages.groundImage = null;
+    updateBackground();
+  });
+}
+
+function getBackgroundPool(type) {
+  const groups = bgManifest[type] || {};
+  const country = userState.bgCountry || "all";
+  const list = country !== "all" && groups[country] ? [country] : Object.keys(groups);
+  return list.flatMap((c) => groups[c].map((f) => `./images/${type}/${c}/${f}`));
 }
 
 function selectRandomImage(images, type) {
-  try {
-    const selected = images[Math.floor(Math.random() * images.length)];
-    bgImages.displayedImages[type].add(selected);
-    return selected;
-  } catch (error) {
-    console.error("Error in selectRandomImage:", error);
-    return "./images/default.jpg";
-  }
+  const selected = images[Math.floor(Math.random() * images.length)];
+  bgImages.displayedImages[type].add(selected);
+  return selected;
 }
 
-function getRandomAirImage() {
+function getRandomBackground(type) {
   try {
-    const availableA = bgImages.air.a.filter((img) => !bgImages.displayedImages.air.has(img));
-    const availableAG = bgImages.air.ag.filter((img) => !bgImages.displayedImages.air.has(img));
-
-    if (availableA.length + availableAG.length === 0) {
-      bgImages.displayedImages.air.clear();
-      return getRandomAirImage();
+    const pool = getBackgroundPool(type);
+    if (pool.length === 0) return "./images/others/default.jpg";
+    let fresh = pool.filter((img) => !bgImages.displayedImages[type].has(img));
+    if (fresh.length === 0) {
+      bgImages.displayedImages[type].clear();
+      fresh = pool;
     }
-
-    const rand = Math.random();
-    if (rand < 0.8 && availableA.length) {
-      return selectRandomImage(availableA, "air");
-    } else if (availableAG.length) {
-      return selectRandomImage(availableAG, "air");
-    }
+    return selectRandomImage(fresh, type);
+  } catch (error) {
+    console.error("Error selecting " + type + " image:", error);
     return "./images/others/default.jpg";
-  } catch (error) {
-    console.error("Error selecting air image:", error);
-    return "./images/default.jpg";
   }
 }
 
-function getRandomGroundImage() {
-  try {
-    const allGround = [...bgImages.ground.g, ...bgImages.ground.gg].filter((img) => !bgImages.displayedImages.ground.has(img));
-
-    if (allGround.length === 0) {
-      bgImages.displayedImages.ground.clear();
-      return getRandomGroundImage();
-    }
-    return selectRandomImage(allGround, "ground");
-  } catch (error) {
-    console.error("Error selecting ground image:", error);
-    return "./images/default.jpg";
-  }
-}
+function getRandomAirImage() { return getRandomBackground("air"); }
+function getRandomGroundImage() { return getRandomBackground("ground"); }
 
 function selectInitialBackgrounds() {
   try {
@@ -678,9 +733,9 @@ function selectInitialBackgrounds() {
   } catch (error) {
     console.error("Error selecting initial backgrounds:", error);
     return {
-      airImage: "./images/default.jpg",
-      groundImage: "./images/default.jpg",
-      defaultImage: "./images/default.jpg"
+      airImage: "./images/others/default.jpg",
+      groundImage: "./images/others/default.jpg",
+      defaultImage: "./images/others/default.jpg"
     };
   }
 }
@@ -714,7 +769,7 @@ function updateBackground(specificImage = null) {
     }
 
     if (!imagePath) {
-      imagePath = defaultImage || "./images/default.jpg";
+      imagePath = defaultImage || "./images/others/default.jpg";
     }
 
     const img = new Image();
@@ -723,14 +778,14 @@ function updateBackground(specificImage = null) {
     };
     img.onerror = () => {
       console.error(`Failed to load image: ${imagePath}`);
-      bgImage.src = "./images/default.jpg";
+      bgImage.src = "./images/others/default.jpg";
     };
     img.src = imagePath;
   } catch (error) {
     console.error("Error updating background:", error);
     const bgImage = document.getElementById("bgImage");
     if (bgImage) {
-      bgImage.src = "./images/default.jpg";
+      bgImage.src = "./images/others/default.jpg";
     }
   }
 }
