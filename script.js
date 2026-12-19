@@ -667,7 +667,7 @@ function initBackgrounds() {
   Object.values(bgManifest).forEach((byCountry) => Object.keys(byCountry).forEach((c) => countries.add(c)));
   const items = [{ id: "all", label: "No country", icon: bgIconRandom, title: "No country (random)" }];
   [...countries].filter((c) => c !== "general").sort((x, y) => (bgCountryNames[x] || x).localeCompare(bgCountryNames[y] || y)).forEach((c) => {
-    items.push({ id: c, label: bgCountryNames[c] || c, icon: `<img src="./images/flags/${bgCountryFlags[c] || "un"}.svg" alt="">`, title: bgCountryNames[c] || c });
+    items.push({ id: c, label: bgCountryNames[c] || c, icon: `<img src="./images/others/flags/${bgCountryFlags[c] || "un"}.svg" alt="">`, title: bgCountryNames[c] || c });
   });
   if (countries.has("general")) items.push({ id: "general", label: "General", icon: bgIconGeneral, title: "General" });
   grid.innerHTML = items.map((it) =>
