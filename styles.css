@@ -127,28 +127,90 @@ header {
   z-index: 10;
 }
 
-.battle-toggle:hover::after {
-  content: "This option is purely aesthetic.";
+.battle-dropdown {
+  display: none;
   position: absolute;
   top: 100%;
-  left: 50%;
-  transform: translateX(-50%);
+  right: 0;
+  padding-top: 5px;
+  flex-direction: column;
+  gap: 5px;
+  width: 190px;
+  z-index: 100;
+}
+
+.battle-toggle:hover .battle-dropdown {
+  display: flex;
+}
+
+.country-box,
+.aesthetic-note {
   background: rgba(0, 0, 0, 0.7);
+  border-radius: 5px;
+  backdrop-filter: blur(5px);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.country-box {
+  padding: 5px;
+}
+
+.country-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.country-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  background: transparent;
+  color: #aaa;
+  border: none;
+  border-radius: 3px;
+  padding: 4px 8px;
+  font-family: inherit;
+  font-size: 0.85em;
+  text-align: left;
+  cursor: pointer;
+}
+
+.country-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.country-btn.selected {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+.country-icon {
+  display: flex;
+  flex: none;
+  width: 22px;
+  height: 16px;
+  align-items: center;
+  justify-content: center;
+}
+
+.country-icon img,
+.country-icon svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.aesthetic-note {
   color: var(--tooltip-color);
   padding: var(--tooltip-padding);
   border-radius: var(--tooltip-radius);
   font-family: var(--tooltip-fontfamily);
   font-weight: 400;
   font-size: var(--tooltip-fontsize);
-  white-space: normal;
-  margin-top: 5px;
-  z-index: 100;
-  width: max-content;
-  max-width: 288px;
-  backdrop-filter: blur(5px);
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
-  word-wrap: break-word;
-  bottom: auto;
+  text-align: center;
 }
 
 .toggle-container {
