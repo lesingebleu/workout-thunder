@@ -606,12 +606,12 @@ let lastGenerateClick = 0;
 // To add an image: upload it to the right folder and add its filename here.
 const bgManifest = {
   air: {
-    britain: ["a1.png", "a11.png", "a17.png"],
+    britain: ["a1.png", "a11.png"],
     china: ["a13.png"],
     france: ["a7.png", "a12.png"],
     general: ["ag1.png", "ag3.png", "ag5.png", "ag6.png"],
     germany: ["a9.png"],
-    italy: ["a15.png"],
+    italy: ["a15.png", "a17.png"],
     japan: ["a5.png", "a10.png"],
     sweden: ["a6.png"],
     usa: ["a2.png", "a4.png", "a8.png", "a14.png", "a19.png"],
