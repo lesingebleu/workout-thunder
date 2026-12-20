@@ -1189,10 +1189,10 @@ button:not(:disabled):not(.completed):hover {
   margin-bottom: 0;
 }
 
-.demon-toggle-text {
-  color: #ff3b3b;
-}
-
 .demon-toggle .help-icon:hover::after {
   content: "This option adds 10 reps";
+}
+
+.demon-toggle input:checked + .demon-toggle-text {
+  color: #ff3b3b;
 }
