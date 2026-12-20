@@ -1033,9 +1033,30 @@ function generateWorkout() {
   }
 }
 
-function toggleWeakMode(exerciseId) {
-  userState.weakMode[exerciseId] = !userState.weakMode[exerciseId];
+// userState.weakMode[id] holds the mode of an exercise: true/"weak" = I'm weak, "demon" = Demon mode.
+function getExerciseMode(exerciseId) {
+  const v = userState.weakMode[exerciseId];
+  return v === "demon" ? "demon" : v ? "weak" : null;
+}
+
+function getModifiedReps(baseReps, exerciseId) {
+  const mode = getExerciseMode(exerciseId);
+  if (mode === "weak") return Math.max(1, Math.floor(baseReps / 2));
+  if (mode === "demon") return baseReps + 10;
+  return baseReps;
+}
+
+function setExerciseMode(exerciseId, mode, enabled) {
+  userState.weakMode[exerciseId] = enabled ? mode : false;
   localStorage.setItem("weakMode", JSON.stringify(userState.weakMode));
+  const exerciseEl = document.getElementById(exerciseId);
+  if (exerciseEl) {
+    const current = getExerciseMode(exerciseId);
+    const weakInput = exerciseEl.querySelector(".weak-toggle:not(.demon-toggle) input");
+    const demonInput = exerciseEl.querySelector(".demon-toggle input");
+    if (weakInput) weakInput.checked = current === "weak";
+    if (demonInput) demonInput.checked = current === "demon";
+  }
   updateExerciseDisplay(exerciseId);
 }
 
@@ -1122,7 +1143,7 @@ function completeExercise(exerciseId) {
   exerciseEl.classList.add("completed");
   const completeBtn = exerciseEl.querySelector(".complete-btn");
   const swapBtn = exerciseEl.querySelector(".swap-exercise-btn");
-  const weakToggleCheckbox = exerciseEl.querySelector(".weak-toggle input");
+  const weakToggleCheckboxes = exerciseEl.querySelectorAll(".weak-toggle input");
 
   if (completeBtn) {
     completeBtn.textContent = "✓ Done";
@@ -1133,9 +1154,9 @@ function completeExercise(exerciseId) {
     swapBtn.classList.add("disabled");
     swapBtn.disabled = true;
   }
-  if (weakToggleCheckbox) {
-    weakToggleCheckbox.disabled = true;
-  }
+  weakToggleCheckboxes.forEach((cb) => {
+    cb.disabled = true;
+  });
 
   if (userState.currentWorkout && userState.currentWorkout.exercises) {
     for (const muscle of displayOrder) {
@@ -1365,8 +1386,7 @@ function formatWorkoutForSummary(workoutData) {
       workoutData.exercises[muscle].forEach((ex) => {
         if (ex.completed) {
           const baseReps = ex.reps || 12;
-          const isWeak = userState.weakMode[ex.id] || false;
-          const actualReps = isWeak ? Math.max(1, Math.floor(baseReps / 2)) : baseReps;
+          const actualReps = getModifiedReps(baseReps, ex.id);
           const repsLabel = ex.name.toLowerCase().includes("plank") ? "sec" : "reps";
 
           completedInGroup.push({
@@ -1534,8 +1554,7 @@ function updateExerciseDisplay(exerciseId) {
 
   if (repsElement) {
     const baseReps = parseInt(repsElement.dataset.baseReps);
-    const isWeak = userState.weakMode[exerciseId] || false;
-    const currentReps = isWeak ? Math.max(1, Math.floor(baseReps / 2)) : baseReps;
+    const currentReps = getModifiedReps(baseReps, exerciseId);
     const repsLabel = exerciseText.includes("plank") ? "sec" : "reps";
     repsElement.textContent = `(${currentReps} ${repsLabel})`;
   }
@@ -1617,8 +1636,8 @@ function renderExercises() {
           el.className = `exercise ${ex.completed ? "completed" : ""}`;
           el.id = ex.id;
           const baseReps = ex.reps || 12,
-            isWeak = userState.weakMode[ex.id] || false;
-          const reps = isWeak ? Math.max(1, Math.floor(baseReps / 2)) : baseReps;
+            mode = getExerciseMode(ex.id);
+          const reps = getModifiedReps(baseReps, ex.id);
           const diffStars = "★".repeat(ex.difficulty || 1);
           const repsTxt = ex.name.toLowerCase().includes("plank") ? `${reps} sec` : `${reps} reps`;
 
@@ -1635,11 +1654,18 @@ function renderExercises() {
                     <button class="complete-btn ${ex.completed ? "completed" : ""}" ${ex.completed ? "disabled" : ""}>${ex.completed ? "✓ Done" : "Complete"}</button>
                     <button class="swap-exercise-btn ${ex.completed ? "disabled" : ""}" title="Swap Exercise" ${ex.completed ? "disabled" : ""}>↻ Swap</button>
                 </div>
-                <label class="checkbox-option weak-toggle">
-                    <input type="checkbox" id="weak-${ex.id}" ${isWeak ? "checked" : ""} ${ex.completed ? "disabled" : ""}>
-                    <span class="weak-toggle-text">I'm weak</span>
-                    <span class="help-icon">?</span>
-                </label>
+                <div class="exercise-toggles">
+                    <label class="checkbox-option weak-toggle">
+                        <input type="checkbox" id="weak-${ex.id}" data-mode="weak" ${mode === "weak" ? "checked" : ""} ${ex.completed ? "disabled" : ""}>
+                        <span class="weak-toggle-text">I'm weak</span>
+                        <span class="help-icon">?</span>
+                    </label>
+                    <label class="checkbox-option weak-toggle demon-toggle">
+                        <input type="checkbox" id="demon-${ex.id}" data-mode="demon" ${mode === "demon" ? "checked" : ""} ${ex.completed ? "disabled" : ""}>
+                        <span class="weak-toggle-text demon-toggle-text">Demon mode</span>
+                        <span class="help-icon">?</span>
+                    </label>
+                </div>
             </div>`;
           exercisesContainerEl.appendChild(el);
         });
@@ -1810,16 +1836,6 @@ equipmentCheckboxes.forEach((checkbox) => {
   checkbox.addEventListener("change", handleEquipmentChange);
 });
 
-exercisesListEl.addEventListener('change', (event) => {
-    const target = event.target;
-    if (target.matches('.weak-toggle input')) {
-        const exerciseEl = target.closest('.exercise');
-        if (exerciseEl) {
-            toggleWeakMode(exerciseEl.id);
-        }
-    }
-});
-
 exercisesListEl.addEventListener('click', (event) => {
   const target = event.target; // O elemento exato que foi clicado
 
@@ -1864,7 +1880,7 @@ exercisesListEl.addEventListener('change', (event) => {
   if (target.matches('.weak-toggle input')) {
     const exerciseEl = target.closest('.exercise');
     if (exerciseEl) {
-      toggleWeakMode(exerciseEl.id);
+      setExerciseMode(exerciseEl.id, target.dataset.mode || "weak", target.checked);
     }
   }
 });
